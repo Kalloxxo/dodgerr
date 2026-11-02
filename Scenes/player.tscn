@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cdvaivslyu1io"]
+
+[ext_resource type="Script" uid="uid://b5e2qpm3vqrw2" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://c0rglmw3ywhax" path="res://Sprites/balls.png" id="2_duskh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jq8tk"]
+radius = 61.983868
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=688931847]
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1174748958]
+shape = SubResource("CircleShape2D_jq8tk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=811417998]
+position = Vector2(16.000002, 14.000002)
+scale = Vector2(6.925, 6.925)
+texture = ExtResource("2_duskh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=56637430]
+zoom = Vector2(0.75, 0.75)
