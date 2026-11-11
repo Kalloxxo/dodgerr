@@ -5,11 +5,12 @@ var active_tween : Tween
 var is_squashed = false
 const mercy = float(0.15)
 func _process(_delta: float) -> void:
+	var direction = Input.get_axis("left", "right")
 	var is_moving = Input.is_action_pressed("left") or Input.is_action_pressed("right")
-	if is_moving and not is_squashed:
+	if is_moving and direction != 0 and not is_squashed:
 		tweens()
 		is_squashed = true
-	if not is_moving and is_squashed:
+	if is_squashed and direction == 0:
 		unsquash()
 		is_squashed = false
 

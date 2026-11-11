@@ -20,4 +20,8 @@ texture = ExtResource("2_duskh")
 script = ExtResource("3_6t5aa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=56637430]
-zoom = Vector2(0.455, 0.455)
+position = Vector2(0, -500)
+zoom = Vector2(0.36, 0.36)
+limit_left = -1962
+limit_right = 1962
+position_smoothing_enabled = true
