@@ -1,4 +1,5 @@
 extends Sprite2D
+@onready var character_body_2d: CharacterBody2D = $".."
 
 @onready var sprite_2d: Sprite2D = $"."
 var active_tween : Tween

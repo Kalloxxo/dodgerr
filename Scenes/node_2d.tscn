@@ -2,6 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://co7qgm34vvamw" path="res://Sprites/55da7d2dfd81c84496410a10c28e2346.jpg" id="1_v1qfn"]
 [ext_resource type="PackedScene" uid="uid://cdvaivslyu1io" path="res://Scenes/player.tscn" id="2_hh5uf"]
+[ext_resource type="Texture2D" uid="uid://bwyeovmbtr0oe" path="res://Sprites/Sprite-0001.png" id="3_hh5uf"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6fhyq"]
+normal = Vector2(1, 0)
+distance = -1515.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dwbtc"]
+normal = Vector2(-1, 0)
+distance = -1674.0
 
 [node name="Node2D" type="Node2D" unique_id=713094041]
 
@@ -12,3 +21,24 @@ texture = ExtResource("1_v1qfn")
 
 [node name="CharacterBody2D" parent="." unique_id=688931847 instance=ExtResource("2_hh5uf")]
 position = Vector2(79, -126)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=881850423]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1048094889]
+shape = SubResource("WorldBoundaryShape2D_6fhyq")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=922375955]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1495007750]
+shape = SubResource("WorldBoundaryShape2D_dwbtc")
+
+[node name="Sprite0001" type="Sprite2D" parent="." unique_id=757155916]
+position = Vector2(1933.25, -624)
+scale = Vector2(1.3991826, 1)
+texture = ExtResource("3_hh5uf")
+
+[node name="Sprite0002" type="Sprite2D" parent="." unique_id=1566318001]
+position = Vector2(-1740, -612)
+scale = Vector2(1.2166213, 1)
+texture = ExtResource("3_hh5uf")
+flip_h = true
