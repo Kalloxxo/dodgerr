@@ -38,6 +38,8 @@ right={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=1503.6890000000003
+2d/default_gravity_vector=Vector2(0, 1.5)
 
 [rendering]
 

@@ -10,3 +10,5 @@ Will try to make the actual controls / game space tommorrow most likely.
 
 11/21/26, added alot of STUFF!, hitboxes, hurtboxes and the spawn mechanics, 
 still in very very early testing, needs alot of changes, but for now its greattt
+
+12/4/26 Ok i did some extra stuff i think im done witht his one

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bcikhg6xqjnxn"]
 
-[ext_resource type="Texture2D" uid="uid://co7qgm34vvamw" path="res://Sprites/55da7d2dfd81c84496410a10c28e2346.jpg" id="1_v1qfn"]
 [ext_resource type="PackedScene" uid="uid://cdvaivslyu1io" path="res://Scenes/player.tscn" id="2_hh5uf"]
 [ext_resource type="Texture2D" uid="uid://bwyeovmbtr0oe" path="res://Sprites/Sprite-0001.png" id="3_hh5uf"]
 [ext_resource type="Script" uid="uid://sbsd7ugyj3ob" path="res://Scripts/game_controller.gd" id="4_6whob"]
@@ -28,7 +27,10 @@ script = ExtResource("4_6whob")
 Spikes = ExtResource("5_u7krg")
 
 [node name="Timer" type="Timer" parent="GameController" unique_id=592540417]
-wait_time = 0.009999999999999998
+wait_time = 0.1
+autostart = true
+
+[node name="Timer2" type="Timer" parent="GameController" unique_id=1746739587]
 autostart = true
 
 [node name="Stuff" type="Node" parent="." unique_id=739174177]
@@ -54,11 +56,6 @@ scale = Vector2(1.2166213, 1)
 texture = ExtResource("3_hh5uf")
 flip_h = true
 
-[node name="55Da7d2Dfd81c84496410a10c28e2346" type="Sprite2D" parent="Stuff" unique_id=896736379]
-position = Vector2(-259.5, -262.25)
-scale = Vector2(0.6585821, 0.61009175)
-texture = ExtResource("1_v1qfn")
-
 [node name="ObjectKiller" type="Area2D" parent="Stuff" unique_id=1637480512]
 script = ExtResource("6_tx0tn")
 
@@ -66,5 +63,24 @@ script = ExtResource("6_tx0tn")
 position = Vector2(61, 517)
 shape = SubResource("RectangleShape2D_3xd07")
 
+[node name="healthy" type="Label" parent="." unique_id=1596804204]
+offset_left = 632.0
+offset_top = 60.0
+offset_right = 1764.0
+offset_bottom = 311.0
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 150
+text = "HEALTH : "
+
+[node name="Timer1" type="Label" parent="." unique_id=861461182]
+offset_left = -1471.0
+offset_top = 55.0
+offset_right = -203.0
+offset_bottom = 306.0
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 150
+text = "TIME ALIVE :"
+
 [connection signal="timeout" from="GameController/Timer" to="GameController" method="_on_timer_timeout"]
+[connection signal="timeout" from="GameController/Timer2" to="GameController" method="_on_timer_2_timeout"]
 [connection signal="area_entered" from="Stuff/ObjectKiller" to="Stuff/ObjectKiller" method="_on_area_entered"]

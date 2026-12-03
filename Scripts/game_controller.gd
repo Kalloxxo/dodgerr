@@ -2,14 +2,20 @@ extends Node
 
 @export var Spikes: PackedScene
 var spawnheight = -1697
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var time = 28
+var first_boost = false
+var second_boost = false
+@onready var timer: Timer = $Timer
+@onready var timer_1: Label = $"../Timer1"
+@onready var timer_2: Timer = $Timer2
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if time == 30 and first_boost == false:
+		timer.wait_time -= 0.030
+		first_boost = true
+
+
 
 
 func _on_timer_timeout() -> void:
@@ -18,3 +24,8 @@ func _on_timer_timeout() -> void:
 	spike.global_position = Vector2(random_spawn, spawnheight)
 	add_child(spike)
 	
+
+
+func _on_timer_2_timeout() -> void:
+	time += 1
+	timer_1.text = "TIME ALIVE :" + str(time)
